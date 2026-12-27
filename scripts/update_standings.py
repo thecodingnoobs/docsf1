@@ -6,6 +6,7 @@ All career_* fields = pre-2026 baseline + what's been accumulated in 2026 result
 The pre-2026 baseline is fixed for the season — update once at the start of 2027.
 """
 
+import argparse
 import json
 from pathlib import Path
 
@@ -43,6 +44,116 @@ PRE_2026 = {
 # Confirmed 2026 Drivers' World Championship winners. Add a driver once the
 # FIA/F1 has awarded the title; these are added to the career baseline below.
 SEASON_CHAMPIONS = {"antonelli"}
+
+
+def ensure_result_drivers(standings: dict, results: dict) -> bool:
+    """Add drivers first seen in a race to the season standings.
+
+    This keeps mid-season replacements visible without requiring a code or
+    JSON seed change before the next results update.
+    """
+    known = {d.get("driver_id") for d in standings["driver_standings"]}
+    profiles = {}
+    # Reserve drivers may appear before they have a standing or a grid entry.
+    # Keep their identity separate from the team they represent in each race.
+    profiles.update({
+        "hirakawa": {"nationality": "Japanese", "debut_year": 2026},
+        "tsunoda": {"nationality": "Japanese", "debut_year": 2021},
+    })
+    season = standings.get("season")
+    for path in (ROOT / f"f1_{season - 1}_standings.json" if isinstance(season, int) else None,
+                 ROOT / f"f1_{season}_grid.json"):
+        if path and path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for d in data.get("driver_standings", []):
+                profiles[d["driver_id"]] = d
+            for team in data.get("teams", []):
+                for d in team.get("drivers", []):
+                    profiles[d["driver_id"]] = d
+    added = False
+    teams = {c.get("team_id") for c in standings["constructor_standings"]}
+    for race in sorted(results.get("races", []), key=lambda r: r["round"]):
+        entries = (race.get("race_results") or []) + (race.get("sprint_results") or [])
+        for entry in entries:
+            tid = entry.get("team_id")
+            if tid and tid not in teams:
+                standings["constructor_standings"].append({
+                    "position": 0, "team_id": tid,
+                    "team_name": entry.get("team_name", tid), "points": 0, "wins": 0,
+                })
+                teams.add(tid)
+                added = True
+            did = entry.get("driver_id")
+            if not did or did in known:
+                continue
+            standings["driver_standings"].append({
+                "position": 0,
+                "driver_id": did,
+                "driver_code": entry.get("driver_code", ""),
+                "driver_name": entry.get("driver_name", did.title()),
+                "team_id": entry.get("team_id", "unknown"),
+                "team_name": entry.get("team_name", "Unknown"),
+                "nationality": "",
+                "points": 0,
+                "wins": 0,
+                "debut_year": 0,
+                "career_wins": 0,
+                "career_championships": 0,
+                "career_seasons": 0,
+                "h2h_teammate_id": "",
+                "h2h_teammate_code": "",
+                "h2h_driver_ahead": 0,
+                "h2h_teammate_ahead": 0,
+                "career_races": 0,
+                "career_podiums": 0,
+                "career_top10s": 0,
+                "headshot": None,
+            })
+            profile = profiles.get(did, {})
+            for key in ("nationality", "debut_year", "headshot"):
+                if profile.get(key) is not None:
+                    standings["driver_standings"][-1][key] = profile[key]
+            known.add(did)
+            added = True
+    return added
+
+
+def season_baseline(season):
+    """Freeze career totals at the previous season's published snapshot."""
+    if season == 2026:
+        return PRE_2026
+    previous = ROOT / f"f1_{season - 1}_standings.json"
+    if not previous.exists():
+        return {}
+    baseline = {
+        d["driver_id"]: {
+            "wins": d.get("career_wins", 0), "races": d.get("career_races", 0),
+            "podiums": d.get("career_podiums", 0), "top10": d.get("career_top10s", 0),
+            "championships": d.get("career_championships", 0),
+            "seasons": d.get("career_seasons", 0),
+        } for d in json.loads(previous.read_text(encoding="utf-8"))["driver_standings"]
+    }
+    # A substitute can race without having been in the original standings
+    # seed. Recover their previous-season starts from the result archive.
+    previous_results = ROOT / f"f1_{season - 1}_results.json"
+    if season == 2027 and previous_results.exists():
+        results = json.loads(previous_results.read_text(encoding="utf-8"))
+        stats = compute_season_stats(results)
+        wins = compute_race_wins(results)
+        for did, s in stats.items():
+            if did in baseline:
+                continue
+            pre = PRE_2026.get(did, dict.fromkeys(
+                ("wins", "races", "podiums", "top10", "championships", "seasons"), 0))
+            baseline[did] = {
+                "wins": pre["wins"] + wins.get(did, 0),
+                "races": pre["races"] + s["races"],
+                "podiums": pre["podiums"] + s["podiums"],
+                "top10": pre["top10"] + s["top10"],
+                "championships": pre["championships"] + int(did in SEASON_CHAMPIONS),
+                "seasons": pre["seasons"] + int(s["races"] > 0),
+            }
+    return baseline
 
 
 def compute_season_stats(results_data: dict) -> dict:
@@ -96,40 +207,43 @@ def compute_h2h(results_data: dict, standings: dict) -> dict[str, int]:
     Count how many races each driver finished ahead of their teammate (race only, not sprint).
     Returns {driver_id: races_finished_ahead}.
     """
-    teammate_map = {
-        d["driver_id"]: d["h2h_teammate_id"]
-        for d in standings["driver_standings"]
-        if d.get("h2h_teammate_id")
-    }
-
     ahead_count: dict[str, int] = {d["driver_id"]: 0 for d in standings["driver_standings"]}
-    seen_pairs: set = set()
-
+    teammate_map = {d["driver_id"]: d.get("h2h_teammate_id")
+                    for d in standings["driver_standings"]}
     for race in results_data["races"]:
-        race_results = race.get("race_results") or []
-        if not race_results:
-            continue
-
-        pos_map = {entry["driver_id"]: entry["position"] for entry in race_results}
-        seen_pairs.clear()
-
-        for driver_id, teammate_id in teammate_map.items():
-            pair = frozenset([driver_id, teammate_id])
-            if pair in seen_pairs:
-                continue
-            seen_pairs.add(pair)
-
-            driver_pos   = pos_map.get(driver_id)
-            teammate_pos = pos_map.get(teammate_id)
-            if driver_pos is None or teammate_pos is None:
-                continue
-
-            if driver_pos < teammate_pos:
-                ahead_count[driver_id] = ahead_count.get(driver_id, 0) + 1
-            elif teammate_pos < driver_pos:
-                ahead_count[teammate_id] = ahead_count.get(teammate_id, 0) + 1
-
+        entries = race.get("race_results") or []
+        for i, a in enumerate(entries):
+            for b in entries[i + 1:]:
+                if not a.get("team_id") or a["team_id"] != b.get("team_id"):
+                    continue
+                x, y = a["driver_id"], b["driver_id"]
+                if teammate_map.get(x) != y and teammate_map.get(y) != x:
+                    continue
+                if a.get("position", 999) < b.get("position", 999):
+                    if teammate_map.get(x) == y:
+                        ahead_count[x] = ahead_count.get(x, 0) + 1
+                elif b.get("position", 999) < a.get("position", 999):
+                    if teammate_map.get(y) == x:
+                        ahead_count[y] = ahead_count.get(y, 0) + 1
     return ahead_count
+
+
+def teammate_pair_counts(results_data):
+    """Count race finishes for each pair only while they share a team."""
+    counts = {}
+    for race in results_data["races"]:
+        entries = race.get("race_results") or []
+        for i, a in enumerate(entries):
+            for b in entries[i + 1:]:
+                if not a.get("team_id") or a["team_id"] != b.get("team_id"):
+                    continue
+                x, y = a["driver_id"], b["driver_id"]
+                pair = counts.setdefault(tuple(sorted((x, y))), {})
+                if a.get("position", 999) < b.get("position", 999):
+                    pair[x] = pair.get(x, 0) + 1
+                elif b.get("position", 999) < a.get("position", 999):
+                    pair[y] = pair.get(y, 0) + 1
+    return counts
 
 
 def compute_position_counts(results_data: dict) -> dict[str, list[int]]:
@@ -172,15 +286,41 @@ def compute_constructor_stats(results_data: dict) -> tuple[dict, dict]:
 
 def main():
     standings = json.loads(STANDINGS_FILE.read_text(encoding="utf-8"))
+    season_year = standings["season"]
     results   = json.loads(RESULTS_FILE.read_text(encoding="utf-8"))
+    # Keep cancelled session records in the archive, but never award points
+    # from an event that the calendar has marked cancelled.
+    results["races"] = [r for r in results["races"] if not r.get("cancelled")]
+
+    changed = ensure_result_drivers(standings, results)
+    baseline = season_baseline(season_year)
+    drivers_by_id = {d["driver_id"]: d for d in standings["driver_standings"]}
+    # Preserve the team recorded on every result; only the profile's current
+    # team and most recent teammate change when a driver moves.
+    for race in sorted(results["races"], key=lambda r: r["round"]):
+        entries = race.get("race_results") or race.get("sprint_results") or []
+        for entry in entries:
+            drv = drivers_by_id.get(entry["driver_id"])
+            if not drv:
+                continue
+            for key in ("team_id", "team_name"):
+                if entry.get(key) and drv.get(key) != entry[key]:
+                    drv[key] = entry[key]
+                    changed = True
+            mates = [e for e in entries if e.get("team_id") == entry.get("team_id")
+                     and e["driver_id"] != entry["driver_id"]]
+            mate = mates[0] if mates else {}
+            for key, value in (("h2h_teammate_id", mate.get("driver_id", "")),
+                               ("h2h_teammate_code", mate.get("driver_code", ""))):
+                if drv.get(key) != value:
+                    drv[key] = value
+                    changed = True
 
     season        = compute_season_stats(results)
     season_points = compute_season_points(results)
     race_wins     = compute_race_wins(results)
-    h2h_counts    = compute_h2h(results, standings)
+    pair_counts   = teammate_pair_counts(results)
     pos_counts    = compute_position_counts(results)
-    changed       = False
-
     # Keep the visible standings timestamp aligned with the result feed that
     # supplied its driver and constructor statistics.
     results_updated = results.get("last_updated")
@@ -202,7 +342,7 @@ def main():
     # --- Driver standings ---
     for drv in standings["driver_standings"]:
         did = drv["driver_id"]
-        pre = PRE_2026.get(did, {"wins": 0, "races": 0, "podiums": 0, "top10": 0, "championships": 0, "seasons": 0})
+        pre = baseline.get(did, {"wins": 0, "races": 0, "podiums": 0, "top10": 0, "championships": 0, "seasons": 0})
         s   = season.get(did, {"races": 0, "podiums": 0, "top10": 0})
 
         updates = {
@@ -212,7 +352,7 @@ def main():
             "career_races":   pre["races"]   + s["races"],
             "career_podiums": pre["podiums"] + s["podiums"],
             "career_top10s":  pre["top10"]   + s["top10"],
-            "career_championships": pre["championships"] + (1 if did in SEASON_CHAMPIONS else 0),
+            "career_championships": pre["championships"] + (1 if season_year == 2026 and did in SEASON_CHAMPIONS else 0),
             "career_seasons": pre["seasons"] + (1 if s["races"] else 0),
         }
         for key, val in updates.items():
@@ -222,8 +362,9 @@ def main():
 
         # H2H vs teammate
         teammate_id         = drv.get("h2h_teammate_id", "")
-        new_driver_ahead    = h2h_counts.get(did, 0)
-        new_teammate_ahead  = h2h_counts.get(teammate_id, 0)
+        pair = pair_counts.get(tuple(sorted((did, teammate_id))), {})
+        new_driver_ahead    = pair.get(did, 0)
+        new_teammate_ahead  = pair.get(teammate_id, 0)
         if drv.get("h2h_driver_ahead") != new_driver_ahead:
             drv["h2h_driver_ahead"] = new_driver_ahead
             changed = True
@@ -260,15 +401,12 @@ def main():
             changed = True
 
     # Build per-team position count (sum of both drivers) for tiebreaker
-    driver_team_map = {d["driver_id"]: d.get("team_id", "") for d in standings["driver_standings"]}
     team_pos_counts: dict[str, list[int]] = {}
-    for did, counts in pos_counts.items():
-        tid = driver_team_map.get(did, "")
-        if not tid:
-            continue
-        if tid not in team_pos_counts:
-            team_pos_counts[tid] = [0] * 20
-        team_pos_counts[tid] = [a + b for a, b in zip(team_pos_counts[tid], counts)]
+    for race in results["races"]:
+        for entry in race.get("race_results") or []:
+            tid, pos = entry.get("team_id"), entry.get("position")
+            if tid and isinstance(pos, int) and 1 <= pos <= 20:
+                team_pos_counts.setdefault(tid, [0] * 20)[pos - 1] += 1
 
     standings["constructor_standings"].sort(
         key=lambda c: (c["points"], team_pos_counts.get(c["team_id"], [0] * 20)),
@@ -290,4 +428,9 @@ def main():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--season", type=int, default=2026)
+    args = parser.parse_args()
+    STANDINGS_FILE = ROOT / f"f1_{args.season}_standings.json"
+    RESULTS_FILE = ROOT / f"f1_{args.season}_results.json"
     main()

@@ -1,0 +1,249 @@
+{
+  "season": 2027,
+  "status": "confirmed_preseason",
+  "source_url": "https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX.4CSw0BzYUotJ459iJ8jEGX",
+  "teams": [
+    {
+      "team_id": "mercedes",
+      "team_name": "Mercedes",
+      "drivers": [
+        {
+          "driver_id": "antonelli",
+          "driver_code": "ANT",
+          "driver_name": "Kimi Antonelli",
+          "nationality": "Italian",
+          "debut_year": 2025,
+          "headshot": "drivers/antonelli.avif"
+        },
+        {
+          "driver_id": "russell",
+          "driver_code": "RUS",
+          "driver_name": "George Russell",
+          "nationality": "British",
+          "debut_year": 2019,
+          "headshot": "drivers/russell.avif"
+        }
+      ]
+    },
+    {
+      "team_id": "ferrari",
+      "team_name": "Ferrari",
+      "drivers": [
+        {
+          "driver_id": "hamilton",
+          "driver_code": "HAM",
+          "driver_name": "Lewis Hamilton",
+          "nationality": "British",
+          "debut_year": 2007,
+          "headshot": "drivers/hamilton.avif"
+        },
+        {
+          "driver_id": "leclerc",
+          "driver_code": "LEC",
+          "driver_name": "Charles Leclerc",
+          "nationality": "Monégasque",
+          "debut_year": 2018,
+          "headshot": "drivers/leclerc.avif"
+        }
+      ]
+    },
+    {
+      "team_id": "red_bull",
+      "team_name": "Red Bull",
+      "drivers": [
+        {
+          "driver_id": "verstappen",
+          "driver_code": "VER",
+          "driver_name": "Max Verstappen",
+          "nationality": "Dutch",
+          "debut_year": 2015,
+          "headshot": "drivers/verstappen.avif"
+        },
+        {
+          "driver_id": "hadjar",
+          "driver_code": "HAD",
+          "driver_name": "Isack Hadjar",
+          "nationality": "French",
+          "debut_year": 2025,
+          "headshot": "drivers/hadjar.avif"
+        }
+      ]
+    },
+    {
+      "team_id": "mclaren",
+      "team_name": "McLaren",
+      "drivers": [
+        {
+          "driver_id": "norris",
+          "driver_code": "NOR",
+          "driver_name": "Lando Norris",
+          "nationality": "British",
+          "debut_year": 2019,
+          "headshot": "drivers/norris.avif"
+        },
+        {
+          "driver_id": "piastri",
+          "driver_code": "PIA",
+          "driver_name": "Oscar Piastri",
+          "nationality": "Australian",
+          "debut_year": 2023,
+          "headshot": "drivers/piastri.avif"
+        }
+      ]
+    },
+    {
+      "team_id": "racing_bulls",
+      "team_name": "Racing Bulls",
+      "drivers": [
+        {
+          "driver_id": "lawson",
+          "driver_code": "LAW",
+          "driver_name": "Liam Lawson",
+          "nationality": "New Zealander",
+          "debut_year": 2023,
+          "headshot": "drivers/lawson.avif"
+        },
+        {
+          "driver_id": "lindblad",
+          "driver_code": "LIN",
+          "driver_name": "Arvid Lindblad",
+          "nationality": "British",
+          "debut_year": 2026,
+          "headshot": "drivers/lindblad.avif"
+        }
+      ]
+    },
+    {
+      "team_id": "alpine",
+      "team_name": "Alpine",
+      "drivers": [
+        {
+          "driver_id": "gasly",
+          "driver_code": "GAS",
+          "driver_name": "Pierre Gasly",
+          "nationality": "French",
+          "debut_year": 2017,
+          "headshot": "drivers/gasly.avif"
+        },
+        {
+          "driver_id": "colapinto",
+          "driver_code": "COL",
+          "driver_name": "Franco Colapinto",
+          "nationality": "Argentine",
+          "debut_year": 2024,
+          "headshot": "drivers/colapinto.avif"
+        }
+      ]
+    },
+    {
+      "team_id": "haas",
+      "team_name": "Haas",
+      "drivers": [
+        {
+          "driver_id": "bearman",
+          "driver_code": "BEA",
+          "driver_name": "Oliver Bearman",
+          "nationality": "British",
+          "debut_year": 2025,
+          "headshot": "drivers/bearman.avif"
+        },
+        {
+          "driver_id": "camara",
+          "driver_code": "CAM",
+          "driver_name": "Rafael Câmara",
+          "nationality": "Brazilian",
+          "debut_year": 2026,
+          "headshot": null
+        }
+      ]
+    },
+    {
+      "team_id": "audi",
+      "team_name": "Audi",
+      "drivers": [
+        {
+          "driver_id": "hulkenberg",
+          "driver_code": "HUL",
+          "driver_name": "Nico Hülkenberg",
+          "nationality": "German",
+          "debut_year": 2010,
+          "headshot": "drivers/hulkenberg.avif"
+        },
+        {
+          "driver_id": "bortoleto",
+          "driver_code": "BOR",
+          "driver_name": "Gabriel Bortoleto",
+          "nationality": "Brazilian",
+          "debut_year": 2025,
+          "headshot": "drivers/bortoleto.avif"
+        }
+      ]
+    },
+    {
+      "team_id": "williams",
+      "team_name": "Williams",
+      "drivers": [
+        {
+          "driver_id": "sainz",
+          "driver_code": "SAI",
+          "driver_name": "Carlos Sainz",
+          "nationality": "Spanish",
+          "debut_year": 2015,
+          "headshot": "drivers/sainz.avif"
+        },
+        {
+          "driver_id": "albon",
+          "driver_code": "ALB",
+          "driver_name": "Alexander Albon",
+          "nationality": "Thai",
+          "debut_year": 2019,
+          "headshot": "drivers/albon.avif"
+        }
+      ]
+    },
+    {
+      "team_id": "aston_martin",
+      "team_name": "Aston Martin",
+      "drivers": [
+        {
+          "driver_id": "alonso",
+          "driver_code": "ALO",
+          "driver_name": "Fernando Alonso",
+          "nationality": "Spanish",
+          "debut_year": 2001,
+          "headshot": "drivers/alonso.avif"
+        },
+        {
+          "driver_id": "stroll",
+          "driver_code": "STR",
+          "driver_name": "Lance Stroll",
+          "nationality": "Canadian",
+          "debut_year": 2017,
+          "headshot": "drivers/stroll.avif"
+        }
+      ]
+    },
+    {
+      "team_id": "cadillac",
+      "team_name": "Cadillac",
+      "drivers": [
+        {
+          "driver_id": "perez",
+          "driver_code": "PER",
+          "driver_name": "Sergio Pérez",
+          "nationality": "Mexican",
+          "debut_year": 2011,
+          "headshot": "drivers/perez.avif"
+        },
+        {
+          "driver_id": "bottas",
+          "driver_code": "BOT",
+          "driver_name": "Valtteri Bottas",
+          "nationality": "Finnish",
+          "debut_year": 2013,
+          "headshot": "drivers/bottas.avif"
+        }
+      ]
+    }
+  ]
+}

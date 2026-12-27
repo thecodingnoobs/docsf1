@@ -13,7 +13,8 @@ import json
 import sys
 import time
 import requests
-from datetime import datetime, timezone, timedelta
+import unicodedata
+from datetime import datetime, timezone, timedelta, date
 from pathlib import Path
 
 OPENF1_BASE = "https://api.openf1.org/v1"
@@ -54,7 +55,25 @@ DRIVER_ID_MAP = {
     "OCO": "ocon",       "HUL": "hulkenberg", "ALB": "albon",
     "BOT": "bottas",     "PER": "perez",      "ALO": "alonso",
     "STR": "stroll",
+    "CAM": "camara",     "HIR": "hirakawa",  "TSU": "tsunoda",
 }
+
+
+def driver_id_for(driver: dict, acronym: str = "") -> str:
+    """Return a stable ID for both regular drivers and mid-season replacements.
+
+    OpenF1 can introduce a replacement driver without any repository-side
+    mapping. Prefer the maintained acronym aliases, then derive the ID from
+    the driver's family name so names such as Kamui Hirakawa become
+    ``hirakawa`` instead of the opaque ``hir`` fallback.
+    """
+    mapped = DRIVER_ID_MAP.get(acronym)
+    if mapped:
+        return mapped
+    family = str(driver.get("last_name") or "").strip()
+    normalized = unicodedata.normalize("NFKD", family).encode("ascii", "ignore").decode("ascii")
+    normalized = "".join(ch.lower() for ch in normalized if ch.isalnum())
+    return normalized or acronym.lower() or "unknown"
 
 # OpenF1 team_name → our team_id
 TEAM_ID_MAP = {
@@ -187,7 +206,7 @@ def get_drivers(session_key):
     return {d["driver_number"]: d for d in data}
 
 
-def find_session_key(race_date_str, session_name, year=2026):
+def find_session_key(race_date_str, session_name, year=None):
     """
     Find OpenF1 session_key by matching the session closest to race_date_str.
     Date matching is more reliable than name matching across all GP names.
@@ -195,6 +214,8 @@ def find_session_key(race_date_str, session_name, year=2026):
     if not race_date_str:
         return None
 
+    if year is None:
+        year = datetime.fromisoformat(race_date_str.replace("Z", "+00:00")).year
     cache_key = (year, session_name)
     if cache_key not in SESSION_CACHE:
         SESSION_CACHE[cache_key] = fetch("sessions", year=year, session_name=session_name)
@@ -299,7 +320,7 @@ def build_qualifying_results(session_key):
 
         results.append({
             "position":    position,
-            "driver_id":   DRIVER_ID_MAP.get(acronym, acronym.lower()),
+            "driver_id":   driver_id_for(driver, acronym),
             "driver_code": acronym,
             "driver_name": full_name,
             "team_id":     TEAM_ID_MAP.get(team_name, team_name.lower().replace(" ", "_")),
@@ -388,7 +409,7 @@ def build_results(session_key):
 
         results.append({
             "position":    r["position"],
-            "driver_id":   DRIVER_ID_MAP.get(acronym, acronym.lower()),
+            "driver_id":   driver_id_for(d, acronym),
             "driver_code": acronym,
             "driver_name": full_name,
             "team_id":     TEAM_ID_MAP.get(team_name, team_name.lower().replace(" ", "_")),
@@ -439,6 +460,54 @@ def is_session_due(time_str, current_value, now, *, refresh_window=REFRESH_WINDO
     return age <= refresh_window
 
 
+def session_lookup_times(schedule):
+    """Use dates only for lookup when official session times are unavailable.
+
+    These anchors are never written to the calendar or displayed as start times.
+    """
+    sessions = dict(schedule.get("sessions") or {})
+    if not sessions.get("race") and schedule.get("date_end"):
+        end = date.fromisoformat(schedule["date_end"])
+        def anchor(days):
+            return f"{end - timedelta(days=days)}T12:00:00Z"
+        sessions["race"] = anchor(0)
+        sessions["qualifying"] = sessions.get("qualifying") or anchor(1)
+        if schedule.get("sprint_weekend"):
+            sessions["sprint_race"] = sessions.get("sprint_race") or anchor(1)
+            sessions["sprint_qualifying"] = sessions.get("sprint_qualifying") or anchor(2)
+    return sessions
+
+
+def sync_result_rounds(results, schedule):
+    """Keep the results shell aligned with calendar changes without losing data."""
+    by_round = {r["round"]: r for r in results["races"]}
+    changed = False
+    scheduled = {r["round"] for r in schedule["races"]}
+    for number, existing in by_round.items():
+        if number not in scheduled and not existing.get("cancelled"):
+            existing["cancelled"] = True
+            changed = True
+    for event in schedule["races"]:
+        number = event["round"]
+        existing = by_round.get(number)
+        if existing is None:
+            existing = {
+                "round": number, "grand_prix": event["grand_prix"],
+                "sprint_results": None, "race_results": None,
+                "qualifying_results": None, "sprint_qualifying_results": None,
+            }
+            results["races"].append(existing)
+            changed = True
+        elif existing["grand_prix"] != event["grand_prix"]:
+            raise ValueError(f"Round {number} changed identity; reconcile its results before fetching")
+        cancelled = bool(event.get("cancelled"))
+        if bool(existing.get("cancelled")) != cancelled:
+            existing["cancelled"] = cancelled
+            changed = True
+    results["races"].sort(key=lambda r: r["round"])
+    return changed
+
+
 def find_pending_rounds(results_data, schedule_data, force_rounds=None, now=None,
                         refresh_window=REFRESH_WINDOW):
     """
@@ -463,7 +532,16 @@ def find_pending_rounds(results_data, schedule_data, force_rounds=None, now=None
         if not sched or sched.get("cancelled"):
             continue
 
-        sessions = sched.get("sessions") or {}
+        # Without official start times, wait until the whole weekend has
+        # safely ended, including races that finish after midnight UTC.
+        if not (sched.get("sessions") or {}).get("race"):
+            if not sched.get("date_end"):
+                continue
+            end = date.fromisoformat(sched["date_end"])
+            safe_after = datetime.combine(end + timedelta(days=2), datetime.min.time(), timezone.utc)
+            if now < safe_after:
+                continue
+        sessions = session_lookup_times(sched)
         race_time_str         = sessions.get("race")
         sprint_time_str       = sessions.get("sprint_race")
         quali_time_str        = sessions.get("qualifying")
@@ -494,6 +572,7 @@ def find_pending_rounds(results_data, schedule_data, force_rounds=None, now=None
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--season", type=int, default=2026)
     parser.add_argument(
         "--force-rounds",
         help="Comma-separated round numbers to re-pull (e.g. 1,2)",
@@ -510,12 +589,16 @@ def main():
         ),
     )
     args = parser.parse_args()
+    global RESULTS_FILE, SCHEDULE_FILE
+    RESULTS_FILE = ROOT / f"f1_{args.season}_results.json"
+    SCHEDULE_FILE = ROOT / f"f1_{args.season}_schedule.json"
     force_rounds = {int(r) for r in args.force_rounds.split(",") if r.strip()}
     refresh_window = None if args.refresh_all else REFRESH_WINDOW
 
     results_data  = json.loads(RESULTS_FILE.read_text(encoding="utf-8"))
     schedule_data = json.loads(SCHEDULE_FILE.read_text(encoding="utf-8"))
     circuits_data = json.loads(CIRCUITS_FILE.read_text(encoding="utf-8"))
+    results_changed = sync_result_rounds(results_data, schedule_data)
 
     # Build a quick lookup of circuit objects by id for lap record updates
     circuits_by_id = {c["id"]: c for c in circuits_data["circuits"]}
@@ -530,11 +613,10 @@ def main():
         results_data, schedule_data, force_rounds,
         now=now, refresh_window=refresh_window,
     )
-    if not pending:
+    if not pending and not results_changed:
         print("No pending rounds to update.")
         return
 
-    results_changed  = False
     circuits_changed = False
 
     for round_num, grand_prix, race_time_str, sprint_time_str, quali_time_str, sprint_quali_time_str in pending:
@@ -549,7 +631,7 @@ def main():
         # that are still in the future or (b) refetch archival sessions just
         # because a sibling sprint/quali session was recently due.
         race_results, fastest_name, best_secs = None, None, None
-        if race_time_str and (
+        if race_time_str and is_session_due(race_time_str, None, now) and (
             is_forced or
             is_session_due(race_time_str, existing.get("race_results"), now, refresh_window=refresh_window)
         ):
@@ -585,7 +667,7 @@ def main():
 
         # --- Sprint (if applicable) ------------------------------------------
         sprint_results = None
-        if sprint_time_str and (
+        if sprint_time_str and is_session_due(sprint_time_str, None, now) and (
             is_forced or
             is_session_due(sprint_time_str, existing.get("sprint_results"), now, refresh_window=refresh_window)
         ):
@@ -603,7 +685,7 @@ def main():
 
         # --- Qualifying (if applicable) --------------------------------------
         quali_results = None
-        if quali_time_str and (
+        if quali_time_str and is_session_due(quali_time_str, None, now) and (
             is_forced or
             is_session_due(quali_time_str, existing.get("qualifying_results"), now, refresh_window=refresh_window)
         ):
@@ -621,7 +703,7 @@ def main():
 
         # --- Sprint Qualifying (if applicable) -------------------------------
         sprint_quali_results = None
-        if sprint_quali_time_str and (
+        if sprint_quali_time_str and is_session_due(sprint_quali_time_str, None, now) and (
             is_forced or
             is_session_due(
                 sprint_quali_time_str,
@@ -646,16 +728,16 @@ def main():
         # Never overwrite an existing list with None (would wipe ingested data
         # if a later run can't find the OpenF1 session).
         wrote_anything = False
-        if race_results is not None:
+        if race_results:
             existing["race_results"] = race_results
             wrote_anything = True
-        if sprint_results is not None:
+        if sprint_results:
             existing["sprint_results"] = sprint_results
             wrote_anything = True
-        if quali_results is not None:
+        if quali_results:
             existing["qualifying_results"] = quali_results
             wrote_anything = True
-        if sprint_quali_results is not None:
+        if sprint_quali_results:
             existing["sprint_qualifying_results"] = sprint_quali_results
             wrote_anything = True
 

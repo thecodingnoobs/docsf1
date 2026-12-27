@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-One-time script to populate drs_zones, lap_record, and first_gp_year
+One-time script to populate lap_record and first_gp_year
 for all circuits in circuits.json.
 
-  drs_zones     — static lookup (never changes unless circuit is reconfigured)
+  Straight mode zones are event specific and belong in the season schedule.
   lap_record    — fetched from Jolpica: fastest lap across all F1 races at
                   each circuit (time, driver, year)
   first_gp_year — fetched from Jolpica: year of the first F1 race held there
@@ -52,35 +52,6 @@ CIRCUIT_ID_MAP = {
     "las_vegas":     "las_vegas",
     "losail":        "losail",
     "yas_marina":    "yas_marina",
-}
-
-# DRS zone counts — static, sourced from official FIA circuit documents.
-# Only changes if a circuit is reconfigured (rare).
-DRS_ZONES = {
-    "bahrain":       3,
-    "jeddah":        3,
-    "albert_park":   4,
-    "shanghai":      2,
-    "miami":         3,
-    "imola":         2,
-    "monaco":        1,
-    "barcelona":     2,
-    "montreal":      2,
-    "red_bull_ring": 3,
-    "silverstone":   2,
-    "hungaroring":   2,
-    "spa":           2,
-    "zandvoort":     2,
-    "monza":         2,
-    "baku":          2,
-    "singapore":     3,
-    "suzuka":        2,
-    "cota":          2,
-    "mexico":        3,
-    "interlagos":    2,
-    "las_vegas":     2,
-    "losail":        2,
-    "yas_marina":    2,
 }
 
 
@@ -183,15 +154,6 @@ def main():
         cid = circuit["id"]
         jolpica_id = CIRCUIT_ID_MAP.get(cid)
         print(f"\n[{cid}]")
-
-        # --- DRS zones (static) ---
-        drs = DRS_ZONES.get(cid)
-        if drs is not None and circuit.get("drs_zones") != drs:
-            circuit["drs_zones"] = drs
-            changed = True
-            print(f"  drs_zones = {drs}")
-        else:
-            print(f"  drs_zones = {circuit.get('drs_zones')} (unchanged)")
 
         if not jolpica_id:
             print("  no Jolpica mapping — skipping API fields")

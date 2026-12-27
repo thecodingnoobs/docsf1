@@ -1,0 +1,465 @@
+{
+  "season": 2027,
+  "timezone": "UTC",
+  "status": "official-calendar",
+  "notes": "Official calendar and Sprint venues. Session start times remain unconfirmed. Istanbul is subject to circuit homologation.",
+  "source_url": "https://corp.formula1.com/2027-calendar-announced-with-10-sprint-events/",
+  "races": [
+    {
+      "round": 1,
+      "grand_prix": "Bahrain Grand Prix",
+      "circuit_id": "bahrain",
+      "straight_mode_zones": null,
+      "date_start": "2027-03-12",
+      "date_end": "2027-03-14",
+      "sprint_weekend": true,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 2,
+      "grand_prix": "Saudi Arabian Grand Prix",
+      "circuit_id": "jeddah",
+      "straight_mode_zones": null,
+      "date_start": "2027-03-19",
+      "date_end": "2027-03-21",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 3,
+      "grand_prix": "Australian Grand Prix",
+      "circuit_id": "albert_park",
+      "straight_mode_zones": null,
+      "date_start": "2027-04-02",
+      "date_end": "2027-04-04",
+      "sprint_weekend": true,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 4,
+      "grand_prix": "Japanese Grand Prix",
+      "circuit_id": "suzuka",
+      "straight_mode_zones": null,
+      "date_start": "2027-04-09",
+      "date_end": "2027-04-11",
+      "sprint_weekend": true,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 5,
+      "grand_prix": "Chinese Grand Prix",
+      "circuit_id": "shanghai",
+      "straight_mode_zones": null,
+      "date_start": "2027-04-16",
+      "date_end": "2027-04-18",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 6,
+      "grand_prix": "Miami Grand Prix",
+      "circuit_id": "miami",
+      "straight_mode_zones": null,
+      "date_start": "2027-04-30",
+      "date_end": "2027-05-02",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 7,
+      "grand_prix": "Canadian Grand Prix",
+      "circuit_id": "montreal",
+      "straight_mode_zones": null,
+      "date_start": "2027-05-21",
+      "date_end": "2027-05-23",
+      "sprint_weekend": true,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 8,
+      "grand_prix": "Monaco Grand Prix",
+      "circuit_id": "monaco",
+      "straight_mode_zones": null,
+      "date_start": "2027-06-04",
+      "date_end": "2027-06-06",
+      "sprint_weekend": true,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 9,
+      "grand_prix": "Portuguese Grand Prix",
+      "circuit_id": "portimao",
+      "straight_mode_zones": null,
+      "date_start": "2027-06-18",
+      "date_end": "2027-06-20",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 10,
+      "grand_prix": "British Grand Prix",
+      "circuit_id": "silverstone",
+      "straight_mode_zones": null,
+      "date_start": "2027-07-02",
+      "date_end": "2027-07-04",
+      "sprint_weekend": true,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 11,
+      "grand_prix": "Austrian Grand Prix",
+      "circuit_id": "red_bull_ring",
+      "straight_mode_zones": null,
+      "date_start": "2027-07-09",
+      "date_end": "2027-07-11",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 12,
+      "grand_prix": "Belgian Grand Prix",
+      "circuit_id": "spa",
+      "straight_mode_zones": null,
+      "date_start": "2027-07-23",
+      "date_end": "2027-07-25",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 13,
+      "grand_prix": "Hungarian Grand Prix",
+      "circuit_id": "hungaroring",
+      "straight_mode_zones": null,
+      "date_start": "2027-07-30",
+      "date_end": "2027-08-01",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 14,
+      "grand_prix": "Italian Grand Prix",
+      "circuit_id": "monza",
+      "straight_mode_zones": null,
+      "date_start": "2027-09-03",
+      "date_end": "2027-09-05",
+      "sprint_weekend": true,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 15,
+      "grand_prix": "Spanish Grand Prix",
+      "circuit_id": "madrid",
+      "straight_mode_zones": null,
+      "date_start": "2027-09-10",
+      "date_end": "2027-09-12",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 16,
+      "grand_prix": "Azerbaijan Grand Prix",
+      "circuit_id": "baku",
+      "straight_mode_zones": null,
+      "date_start": "2027-09-24",
+      "date_end": "2027-09-26",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 17,
+      "grand_prix": "Turkish Grand Prix",
+      "circuit_id": "istanbul",
+      "straight_mode_zones": null,
+      "date_start": "2027-10-01",
+      "date_end": "2027-10-03",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 18,
+      "grand_prix": "Singapore Grand Prix",
+      "circuit_id": "singapore",
+      "straight_mode_zones": null,
+      "date_start": "2027-10-08",
+      "date_end": "2027-10-10",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 19,
+      "grand_prix": "United States Grand Prix",
+      "circuit_id": "cota",
+      "straight_mode_zones": null,
+      "date_start": "2027-10-22",
+      "date_end": "2027-10-24",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 20,
+      "grand_prix": "Mexico City Grand Prix",
+      "circuit_id": "mexico",
+      "straight_mode_zones": null,
+      "date_start": "2027-10-29",
+      "date_end": "2027-10-31",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 21,
+      "grand_prix": "São Paulo Grand Prix",
+      "circuit_id": "interlagos",
+      "straight_mode_zones": null,
+      "date_start": "2027-11-05",
+      "date_end": "2027-11-07",
+      "sprint_weekend": true,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 22,
+      "grand_prix": "Las Vegas Grand Prix",
+      "circuit_id": "las_vegas",
+      "straight_mode_zones": null,
+      "date_start": "2027-11-18",
+      "date_end": "2027-11-20",
+      "sprint_weekend": false,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 23,
+      "grand_prix": "Qatar Grand Prix",
+      "circuit_id": "losail",
+      "straight_mode_zones": null,
+      "date_start": "2027-12-03",
+      "date_end": "2027-12-05",
+      "sprint_weekend": true,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    },
+    {
+      "round": 24,
+      "grand_prix": "Abu Dhabi Grand Prix",
+      "circuit_id": "yas_marina",
+      "straight_mode_zones": null,
+      "date_start": "2027-12-10",
+      "date_end": "2027-12-12",
+      "sprint_weekend": true,
+      "cancelled": false,
+      "sessions": {
+        "practice_1": null,
+        "practice_2": null,
+        "practice_3": null,
+        "qualifying": null,
+        "sprint_qualifying": null,
+        "sprint_race": null,
+        "race": null
+      }
+    }
+  ]
+}

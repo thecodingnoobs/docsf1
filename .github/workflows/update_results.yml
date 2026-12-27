@@ -16,6 +16,10 @@ on:
     - cron: '0 22 * * 2'
   workflow_dispatch:
     inputs:
+      season:
+        description: 'Season to refresh'
+        required: true
+        default: '2027'
       force_rounds:
         description: 'Comma-separated round numbers to re-pull (e.g. 1,2). Leave blank to refresh every populated round (REFRESH_WINDOW cap is lifted on manual runs).'
         required: false
@@ -46,7 +50,11 @@ jobs:
         env:
           FORCE_ROUNDS: ${{ inputs.force_rounds }}
           EVENT_NAME:   ${{ github.event_name }}
+          SELECTED_SEASON: ${{ inputs.season }}
         run: |
+          season="${SELECTED_SEASON:-$(date -u +%Y)}"
+          case "$season" in 2026|2027) ;; *) echo "Unsupported season"; exit 1 ;; esac
+          echo "SEASON=$season" >> "$GITHUB_ENV"
           # Manual runs (workflow_dispatch) without specific force_rounds
           # pass --refresh-all so populated sessions are re-pulled regardless
           # of REFRESH_WINDOW. The pre-fetch buffer still applies, so
@@ -54,21 +62,21 @@ jobs:
           # keep the default 48h cap so we don't pointlessly hit OpenF1
           # for every archived round on every scheduled run.
           if [ -n "$FORCE_ROUNDS" ]; then
-            python scripts/fetch_results.py --force-rounds "$FORCE_ROUNDS"
+            python scripts/fetch_results.py --season "$season" --force-rounds "$FORCE_ROUNDS"
           elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            python scripts/fetch_results.py --refresh-all
+            python scripts/fetch_results.py --season "$season" --refresh-all
           else
-            python scripts/fetch_results.py
+            python scripts/fetch_results.py --season "$season"
           fi
 
       - name: Update career wins in standings
-        run: python scripts/update_standings.py
+        run: python scripts/update_standings.py --season "$SEASON"
 
       - name: Commit and push if updated
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add f1_2026_results.json f1_2026_standings.json
+          git add "f1_${SEASON}_results.json" "f1_${SEASON}_standings.json" circuits.json
           git diff --staged --quiet && echo "No changes." || (
             git commit -m "Auto-update results + career wins $(date -u '+%Y-%m-%d') [skip ci]"
             git push
