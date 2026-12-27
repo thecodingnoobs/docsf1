@@ -2,7 +2,7 @@
   "season": 2027,
   "timezone": "UTC",
   "status": "official-calendar",
-  "notes": "Official calendar and Sprint venues. Session start times remain unconfirmed. Istanbul is subject to circuit homologation.",
+  "notes": "Session start times in UTC from the official F1 race pages. Timetables are subject to change. Istanbul is subject to circuit homologation. Sprint weekends have practice_2 and practice_3 as null.",
   "source_url": "https://corp.formula1.com/2027-calendar-announced-with-10-sprint-events/",
   "races": [
     {
@@ -15,14 +15,15 @@
       "sprint_weekend": true,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
+        "practice_1": "2027-03-12T11:30:00Z",
         "practice_2": null,
         "practice_3": null,
-        "qualifying": null,
-        "sprint_qualifying": null,
-        "sprint_race": null,
-        "race": null
-      }
+        "qualifying": "2027-03-13T16:00:00Z",
+        "sprint_qualifying": "2027-03-12T15:30:00Z",
+        "sprint_race": "2027-03-13T12:00:00Z",
+        "race": "2027-03-14T15:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/bahrain"
     },
     {
       "round": 2,
@@ -34,14 +35,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-03-19T13:30:00Z",
+        "practice_2": "2027-03-19T17:00:00Z",
+        "practice_3": "2027-03-20T13:30:00Z",
+        "qualifying": "2027-03-20T17:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-03-21T18:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/saudi-arabia"
     },
     {
       "round": 3,
@@ -53,14 +55,15 @@
       "sprint_weekend": true,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
+        "practice_1": "2027-04-02T01:30:00Z",
         "practice_2": null,
         "practice_3": null,
-        "qualifying": null,
-        "sprint_qualifying": null,
-        "sprint_race": null,
-        "race": null
-      }
+        "qualifying": "2027-04-03T05:00:00Z",
+        "sprint_qualifying": "2027-04-02T05:30:00Z",
+        "sprint_race": "2027-04-03T01:00:00Z",
+        "race": "2027-04-04T05:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/australia"
     },
     {
       "round": 4,
@@ -72,14 +75,15 @@
       "sprint_weekend": true,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
+        "practice_1": "2027-04-09T02:30:00Z",
         "practice_2": null,
         "practice_3": null,
-        "qualifying": null,
-        "sprint_qualifying": null,
-        "sprint_race": null,
-        "race": null
-      }
+        "qualifying": "2027-04-10T06:00:00Z",
+        "sprint_qualifying": "2027-04-09T06:30:00Z",
+        "sprint_race": "2027-04-10T02:00:00Z",
+        "race": "2027-04-11T06:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/japan"
     },
     {
       "round": 5,
@@ -91,14 +95,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-04-16T05:30:00Z",
+        "practice_2": "2027-04-16T09:00:00Z",
+        "practice_3": "2027-04-17T04:30:00Z",
+        "qualifying": "2027-04-17T08:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-04-18T07:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/china"
     },
     {
       "round": 6,
@@ -110,14 +115,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-04-30T17:30:00Z",
+        "practice_2": "2027-04-30T21:00:00Z",
+        "practice_3": "2027-05-01T16:30:00Z",
+        "qualifying": "2027-05-01T20:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-05-02T20:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/miami"
     },
     {
       "round": 7,
@@ -129,14 +135,15 @@
       "sprint_weekend": true,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
+        "practice_1": "2027-05-21T16:30:00Z",
         "practice_2": null,
         "practice_3": null,
-        "qualifying": null,
-        "sprint_qualifying": null,
-        "sprint_race": null,
-        "race": null
-      }
+        "qualifying": "2027-05-22T20:00:00Z",
+        "sprint_qualifying": "2027-05-21T20:30:00Z",
+        "sprint_race": "2027-05-22T16:00:00Z",
+        "race": "2027-05-23T19:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/canada"
     },
     {
       "round": 8,
@@ -148,14 +155,15 @@
       "sprint_weekend": true,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
+        "practice_1": "2027-06-04T10:30:00Z",
         "practice_2": null,
         "practice_3": null,
-        "qualifying": null,
-        "sprint_qualifying": null,
-        "sprint_race": null,
-        "race": null
-      }
+        "qualifying": "2027-06-05T14:00:00Z",
+        "sprint_qualifying": "2027-06-04T14:30:00Z",
+        "sprint_race": "2027-06-05T10:00:00Z",
+        "race": "2027-06-06T13:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/monaco"
     },
     {
       "round": 9,
@@ -167,14 +175,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-06-18T12:30:00Z",
+        "practice_2": "2027-06-18T16:00:00Z",
+        "practice_3": "2027-06-19T11:30:00Z",
+        "qualifying": "2027-06-19T15:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-06-20T14:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/portugal"
     },
     {
       "round": 10,
@@ -186,14 +195,15 @@
       "sprint_weekend": true,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
+        "practice_1": "2027-07-02T11:30:00Z",
         "practice_2": null,
         "practice_3": null,
-        "qualifying": null,
-        "sprint_qualifying": null,
-        "sprint_race": null,
-        "race": null
-      }
+        "qualifying": "2027-07-03T15:00:00Z",
+        "sprint_qualifying": "2027-07-02T15:30:00Z",
+        "sprint_race": "2027-07-03T11:00:00Z",
+        "race": "2027-07-04T14:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/great-britain"
     },
     {
       "round": 11,
@@ -205,14 +215,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-07-09T11:30:00Z",
+        "practice_2": "2027-07-09T15:00:00Z",
+        "practice_3": "2027-07-10T10:30:00Z",
+        "qualifying": "2027-07-10T14:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-07-11T13:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/austria"
     },
     {
       "round": 12,
@@ -224,14 +235,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-07-23T11:30:00Z",
+        "practice_2": "2027-07-23T15:00:00Z",
+        "practice_3": "2027-07-24T10:30:00Z",
+        "qualifying": "2027-07-24T14:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-07-25T13:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/belgium"
     },
     {
       "round": 13,
@@ -243,14 +255,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-07-30T11:30:00Z",
+        "practice_2": "2027-07-30T15:00:00Z",
+        "practice_3": "2027-07-31T10:30:00Z",
+        "qualifying": "2027-07-31T14:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-08-01T13:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/hungary"
     },
     {
       "round": 14,
@@ -262,14 +275,15 @@
       "sprint_weekend": true,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
+        "practice_1": "2027-09-03T10:30:00Z",
         "practice_2": null,
         "practice_3": null,
-        "qualifying": null,
-        "sprint_qualifying": null,
-        "sprint_race": null,
-        "race": null
-      }
+        "qualifying": "2027-09-04T14:00:00Z",
+        "sprint_qualifying": "2027-09-03T14:30:00Z",
+        "sprint_race": "2027-09-04T10:00:00Z",
+        "race": "2027-09-05T13:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/italy"
     },
     {
       "round": 15,
@@ -281,14 +295,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-09-10T11:30:00Z",
+        "practice_2": "2027-09-10T15:00:00Z",
+        "practice_3": "2027-09-11T10:30:00Z",
+        "qualifying": "2027-09-11T14:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-09-12T13:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/spain"
     },
     {
       "round": 16,
@@ -300,14 +315,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-09-24T08:30:00Z",
+        "practice_2": "2027-09-24T12:00:00Z",
+        "practice_3": "2027-09-25T08:30:00Z",
+        "qualifying": "2027-09-25T12:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-09-26T11:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/azerbaijan"
     },
     {
       "round": 17,
@@ -319,14 +335,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-10-01T10:30:00Z",
+        "practice_2": "2027-10-01T14:00:00Z",
+        "practice_3": "2027-10-02T09:30:00Z",
+        "qualifying": "2027-10-02T13:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-10-03T12:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/turkey"
     },
     {
       "round": 18,
@@ -338,14 +355,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-10-08T09:30:00Z",
+        "practice_2": "2027-10-08T13:00:00Z",
+        "practice_3": "2027-10-09T09:30:00Z",
+        "qualifying": "2027-10-09T13:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-10-10T12:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/singapore"
     },
     {
       "round": 19,
@@ -357,14 +375,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-10-22T17:30:00Z",
+        "practice_2": "2027-10-22T21:00:00Z",
+        "practice_3": "2027-10-23T17:30:00Z",
+        "qualifying": "2027-10-23T21:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-10-24T20:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/united-states"
     },
     {
       "round": 20,
@@ -376,14 +395,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-10-29T17:30:00Z",
+        "practice_2": "2027-10-29T21:00:00Z",
+        "practice_3": "2027-10-30T17:30:00Z",
+        "qualifying": "2027-10-30T21:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-10-31T20:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/mexico"
     },
     {
       "round": 21,
@@ -395,14 +415,15 @@
       "sprint_weekend": true,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
+        "practice_1": "2027-11-05T14:30:00Z",
         "practice_2": null,
         "practice_3": null,
-        "qualifying": null,
-        "sprint_qualifying": null,
-        "sprint_race": null,
-        "race": null
-      }
+        "qualifying": "2027-11-06T18:00:00Z",
+        "sprint_qualifying": "2027-11-05T18:30:00Z",
+        "sprint_race": "2027-11-06T14:00:00Z",
+        "race": "2027-11-07T17:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/brazil"
     },
     {
       "round": 22,
@@ -414,14 +435,15 @@
       "sprint_weekend": false,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
-        "practice_2": null,
-        "practice_3": null,
-        "qualifying": null,
+        "practice_1": "2027-11-19T00:30:00Z",
+        "practice_2": "2027-11-19T04:00:00Z",
+        "practice_3": "2027-11-20T00:30:00Z",
+        "qualifying": "2027-11-20T04:00:00Z",
         "sprint_qualifying": null,
         "sprint_race": null,
-        "race": null
-      }
+        "race": "2027-11-21T04:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/las-vegas"
     },
     {
       "round": 23,
@@ -433,14 +455,15 @@
       "sprint_weekend": true,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
+        "practice_1": "2027-12-03T13:30:00Z",
         "practice_2": null,
         "practice_3": null,
-        "qualifying": null,
-        "sprint_qualifying": null,
-        "sprint_race": null,
-        "race": null
-      }
+        "qualifying": "2027-12-04T18:00:00Z",
+        "sprint_qualifying": "2027-12-03T17:30:00Z",
+        "sprint_race": "2027-12-04T14:00:00Z",
+        "race": "2027-12-05T16:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/qatar"
     },
     {
       "round": 24,
@@ -452,14 +475,15 @@
       "sprint_weekend": true,
       "cancelled": false,
       "sessions": {
-        "practice_1": null,
+        "practice_1": "2027-12-10T09:30:00Z",
         "practice_2": null,
         "practice_3": null,
-        "qualifying": null,
-        "sprint_qualifying": null,
-        "sprint_race": null,
-        "race": null
-      }
+        "qualifying": "2027-12-11T14:00:00Z",
+        "sprint_qualifying": "2027-12-10T13:30:00Z",
+        "sprint_race": "2027-12-11T10:00:00Z",
+        "race": "2027-12-12T13:00:00Z"
+      },
+      "session_source": "https://www.formula1.com/en/racing/2027/united-arab-emirates"
     }
   ]
 }
