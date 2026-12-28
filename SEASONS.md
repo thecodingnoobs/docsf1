@@ -5,6 +5,12 @@ Each season has a schedule, results and standings file. An optional
 updater. A grid is not a classification: standings are populated from actual
 race and sprint results.
 
+`drivers.json` is the season-independent driver profile and career snapshot,
+keyed by stable `driver_id`. The updater refreshes it from the season standings
+after every results update. Season standings keep their existing career fields
+for older app versions; consumers can prefer `drivers.json` and fall back to
+those fields when the shared file is unavailable.
+
 The 2027 schedule follows the
 [F1 calendar announcement](https://corp.formula1.com/2027-calendar-announced-with-10-sprint-events/).
 Istanbul remains subject to FIA homologation. Session start times are null
@@ -43,6 +49,8 @@ results explicitly before fetching. New drivers and teams are discovered from
 session entries. Each result retains its own team, so points and constructor
 countbacks stay with the team represented at that event.
 
-The scheduled GitHub workflow uses the UTC year. Manual runs can select 2026
-or 2027 and optionally specify rounds. Update the workflow's supported seasons
-when adding a later season.
+The scheduled GitHub workflow uses the UTC year. Manual runs accept any year
+that has both a results file and a standings file, and can optionally specify
+rounds. The standings updater rolls forward career baselines from the previous
+season and updates `drivers.json` after every results refresh. Add a new season
+by adding its season files; no workflow year allowlist needs updating.

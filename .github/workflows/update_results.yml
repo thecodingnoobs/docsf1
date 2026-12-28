@@ -53,7 +53,9 @@ jobs:
           SELECTED_SEASON: ${{ inputs.season }}
         run: |
           season="${SELECTED_SEASON:-$(date -u +%Y)}"
-          case "$season" in 2026|2027) ;; *) echo "Unsupported season"; exit 1 ;; esac
+          case "$season" in *[!0-9]*|"") echo "Season must be a year"; exit 1 ;; esac
+          test -f "f1_${season}_results.json" || { echo "Missing results file for $season"; exit 1; }
+          test -f "f1_${season}_standings.json" || { echo "Missing standings file for $season"; exit 1; }
           echo "SEASON=$season" >> "$GITHUB_ENV"
           # Manual runs (workflow_dispatch) without specific force_rounds
           # pass --refresh-all so populated sessions are re-pulled regardless
@@ -69,15 +71,15 @@ jobs:
             python scripts/fetch_results.py --season "$season"
           fi
 
-      - name: Update career wins in standings
+      - name: Update standings and shared driver careers
         run: python scripts/update_standings.py --season "$SEASON"
 
       - name: Commit and push if updated
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add "f1_${SEASON}_results.json" "f1_${SEASON}_standings.json" circuits.json
+          git add "f1_${SEASON}_results.json" "f1_${SEASON}_standings.json" drivers.json circuits.json
           git diff --staged --quiet && echo "No changes." || (
-            git commit -m "Auto-update results + career wins $(date -u '+%Y-%m-%d') [skip ci]"
+            git commit -m "Auto-update results + driver careers $(date -u '+%Y-%m-%d') [skip ci]"
             git push
           )

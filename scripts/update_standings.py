@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
-Updates season stats, career stats, and constructor standings in f1_2026_standings.json after each race.
+Updates season standings and the shared driver career snapshot after each race.
 
-All career_* fields = pre-2026 baseline + what's been accumulated in 2026 results.
-The pre-2026 baseline is fixed for the season — update once at the start of 2027.
+Career totals are the previous-season snapshot plus results accumulated in the current season.
 """
 
 import argparse
@@ -13,6 +12,7 @@ from pathlib import Path
 ROOT           = Path(__file__).parent.parent
 STANDINGS_FILE = ROOT / "f1_2026_standings.json"
 RESULTS_FILE   = ROOT / "f1_2026_results.json"
+DRIVER_PROFILES_FILE = ROOT / "drivers.json"
 
 # Verified from Jolpica (paginated), includes through end of 2025.
 # Only update these at the start of a new season.
@@ -41,9 +41,9 @@ PRE_2026 = {
     "stroll":     {"wins": 0,   "races": 191, "podiums": 3,   "top10": 66,  "championships": 0, "seasons": 9},
 }
 
-# Confirmed 2026 Drivers' World Championship winners. Add a driver once the
-# FIA/F1 has awarded the title; these are added to the career baseline below.
-SEASON_CHAMPIONS = {"antonelli"}
+# Confirmed World Championship winners, keyed by season. Update after each
+# title is officially awarded; totals are carried forward by season_baseline().
+CHAMPIONS_BY_SEASON = {2026: {"antonelli"}}
 
 
 def ensure_result_drivers(standings: dict, results: dict) -> bool:
@@ -54,12 +54,13 @@ def ensure_result_drivers(standings: dict, results: dict) -> bool:
     """
     known = {d.get("driver_id") for d in standings["driver_standings"]}
     profiles = {}
+    if DRIVER_PROFILES_FILE.exists():
+        data = json.loads(DRIVER_PROFILES_FILE.read_text(encoding="utf-8"))
+        profiles.update({d["driver_id"]: d for d in data.get("drivers", []) if d.get("driver_id")})
     # Reserve drivers may appear before they have a standing or a grid entry.
     # Keep their identity separate from the team they represent in each race.
-    profiles.update({
-        "hirakawa": {"nationality": "Japanese", "debut_year": 2026},
-        "tsunoda": {"nationality": "Japanese", "debut_year": 2021},
-    })
+    profiles.setdefault("hirakawa", {"nationality": "Japanese", "debut_year": 2026})
+    profiles.setdefault("tsunoda", {"nationality": "Japanese", "debut_year": 2021})
     season = standings.get("season")
     for path in (ROOT / f"f1_{season - 1}_standings.json" if isinstance(season, int) else None,
                  ROOT / f"f1_{season}_grid.json"):
@@ -113,6 +114,10 @@ def ensure_result_drivers(standings: dict, results: dict) -> bool:
             for key in ("nationality", "debut_year", "headshot"):
                 if profile.get(key) is not None:
                     standings["driver_standings"][-1][key] = profile[key]
+            # Preserve the shared career snapshot for drivers returning after a gap.
+            for key in ("career_wins", "career_championships", "career_seasons", "career_races", "career_podiums", "career_top10s"):
+                if profile.get(key) is not None:
+                    standings["driver_standings"][-1][key] = profile[key]
             known.add(did)
             added = True
     return added
@@ -133,31 +138,24 @@ def season_baseline(season):
             "seasons": d.get("career_seasons", 0),
         } for d in json.loads(previous.read_text(encoding="utf-8"))["driver_standings"]
     }
-    # A substitute can race without having been in the original standings
-    # seed. Recover their previous-season starts from the result archive.
-    previous_results = ROOT / f"f1_{season - 1}_results.json"
-    if season == 2027 and previous_results.exists():
-        results = json.loads(previous_results.read_text(encoding="utf-8"))
-        stats = compute_season_stats(results)
-        wins = compute_race_wins(results)
-        for did, s in stats.items():
-            if did in baseline:
-                continue
-            pre = PRE_2026.get(did, dict.fromkeys(
-                ("wins", "races", "podiums", "top10", "championships", "seasons"), 0))
-            baseline[did] = {
-                "wins": pre["wins"] + wins.get(did, 0),
-                "races": pre["races"] + s["races"],
-                "podiums": pre["podiums"] + s["podiums"],
-                "top10": pre["top10"] + s["top10"],
-                "championships": pre["championships"] + int(did in SEASON_CHAMPIONS),
-                "seasons": pre["seasons"] + int(s["races"] > 0),
-            }
+    # Keep career totals for returning/replacement drivers from the shared file
+    # even when an earlier season standings snapshot omitted them.
+    if DRIVER_PROFILES_FILE.exists():
+        profiles = json.loads(DRIVER_PROFILES_FILE.read_text(encoding="utf-8")).get("drivers", [])
+        for d in profiles:
+            did = d.get("driver_id")
+            if did and did not in baseline:
+                baseline[did] = {
+                    "wins": d.get("career_wins", 0), "races": d.get("career_races", 0),
+                    "podiums": d.get("career_podiums", 0), "top10": d.get("career_top10s", 0),
+                    "championships": d.get("career_championships", 0),
+                    "seasons": d.get("career_seasons", 0),
+                }
     return baseline
 
 
 def compute_season_stats(results_data: dict) -> dict:
-    """Count Grand Prix starts, podiums, and top-10s from 2026 race results."""
+    """Count Grand Prix starts, podiums, and top-10s from race results."""
     stats: dict[str, dict] = {}
 
     for race in results_data["races"]:
@@ -284,6 +282,39 @@ def compute_constructor_stats(results_data: dict) -> tuple[dict, dict]:
     return team_points, team_wins
 
 
+def update_driver_profiles(standings: dict) -> bool:
+    """Upsert season-independent profile/career records without changing legacy files."""
+    if DRIVER_PROFILES_FILE.exists():
+        data = json.loads(DRIVER_PROFILES_FILE.read_text(encoding="utf-8"))
+    else:
+        data = {"last_updated": None, "drivers": []}
+    profiles = {d["driver_id"]: d for d in data.get("drivers", []) if d.get("driver_id")}
+    changed = False
+    for driver in standings.get("driver_standings", []):
+        did = driver.get("driver_id")
+        if not did:
+            continue
+        profile = profiles.setdefault(did, {"driver_id": did})
+        for key in ("driver_code", "driver_name", "nationality", "debut_year", "headshot",
+                    "career_wins", "career_championships", "career_seasons", "career_races",
+                    "career_podiums", "career_top10s"):
+            value = driver.get(key)
+            if value is not None and profile.get(key) != value:
+                profile[key] = value
+                changed = True
+    ordered = sorted(profiles.values(), key=lambda d: (d.get("driver_name", "").casefold(), d["driver_id"]))
+    if data.get("drivers") != ordered:
+        data["drivers"] = ordered
+        changed = True
+    stamp = standings.get("last_updated")
+    if stamp and data.get("last_updated") != stamp:
+        data["last_updated"] = stamp
+        changed = True
+    if changed:
+        DRIVER_PROFILES_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return changed
+
+
 def main():
     standings = json.loads(STANDINGS_FILE.read_text(encoding="utf-8"))
     season_year = standings["season"]
@@ -352,7 +383,7 @@ def main():
             "career_races":   pre["races"]   + s["races"],
             "career_podiums": pre["podiums"] + s["podiums"],
             "career_top10s":  pre["top10"]   + s["top10"],
-            "career_championships": pre["championships"] + (1 if season_year == 2026 and did in SEASON_CHAMPIONS else 0),
+            "career_championships": pre["championships"] + (1 if did in CHAMPIONS_BY_SEASON.get(season_year, set()) else 0),
             "career_seasons": pre["seasons"] + (1 if s["races"] else 0),
         }
         for key, val in updates.items():
@@ -417,13 +448,16 @@ def main():
             con["position"] = i
             changed = True
 
+    profiles_changed = update_driver_profiles(standings)
     if changed:
         STANDINGS_FILE.write_text(
             json.dumps(standings, indent=2, ensure_ascii=False),
             encoding="utf-8",
         )
         print(f"Updated {STANDINGS_FILE}")
-    else:
+    if profiles_changed:
+        print(f"Updated {DRIVER_PROFILES_FILE}")
+    if not changed and not profiles_changed:
         print("No changes needed.")
 
 
@@ -433,4 +467,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     STANDINGS_FILE = ROOT / f"f1_{args.season}_standings.json"
     RESULTS_FILE = ROOT / f"f1_{args.season}_results.json"
+    DRIVER_PROFILES_FILE = ROOT / "drivers.json"
     main()
