@@ -106,15 +106,16 @@ FIXTURE_STANDINGS = {
 }
 
 
-def run_main_on_fixture(results: dict, standings: dict) -> dict:
+def run_main_on_fixture(results: dict, standings: dict, season: int) -> dict:
     """Write fixture data to temp files, run main(), return updated standings."""
     import update_standings as us
 
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "scripts").mkdir()
-        results_file   = root / "f1_2026_results.json"
-        standings_file = root / "f1_2026_standings.json"
+        results_file   = root / f"f1_{season}_results.json"
+        standings_file = root / f"f1_{season}_standings.json"
+        standings["season"] = season
         results_file.write_text(json.dumps(results),   encoding="utf-8")
         standings_file.write_text(json.dumps(standings), encoding="utf-8")
 
@@ -207,6 +208,7 @@ class TestMainIntegration(unittest.TestCase):
         self.out = run_main_on_fixture(
             FIXTURE_RESULTS,
             json.loads(json.dumps(FIXTURE_STANDINGS)),  # deep copy
+            season=2026,
         )
 
     def test_after_round_updated(self):
@@ -214,6 +216,14 @@ class TestMainIntegration(unittest.TestCase):
 
     def test_after_race_updated(self):
         self.assertEqual(self.out["after_race"], "Beta GP")
+
+    def test_helper_uses_selected_2027_season(self):
+        out = run_main_on_fixture(
+            FIXTURE_RESULTS,
+            json.loads(json.dumps(FIXTURE_STANDINGS)),
+            season=2027,
+        )
+        self.assertEqual(out["season"], 2027)
 
     def test_driver_points_correct(self):
         pts = {d["driver_id"]: d["points"] for d in self.out["driver_standings"]}
